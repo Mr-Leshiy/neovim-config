@@ -42,6 +42,7 @@ vim.pack.add({
   { src = gh('nvim-neo-tree/neo-tree.nvim'), version = 'v3.x' },
   gh('MagicDuck/grug-far.nvim'),
   gh('iamcco/markdown-preview.nvim'),
+  gh('Julian/lean.nvim'),
 
   -- git
   gh('NeogitOrg/neogit'),
