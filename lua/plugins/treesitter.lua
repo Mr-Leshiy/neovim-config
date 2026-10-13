@@ -1,24 +1,14 @@
-return {
-    'nvim-treesitter/nvim-treesitter',
-    lazy = false,
-    build = ':TSUpdate',
-    config = function ()
-	    require('nvim-treesitter').setup {
-            ensure_installed = { 'rust', 'toml', 'python', 'lua', 'markdown', 'cpp', 'c' },
-            auto_install = true,
-            highlight = {
-                enable = true,
-                additional_vim_regex_highlighting=false,
-            },
-            ident = { enable = true }, 
-            rainbow = {
-                enable = true,
-                extended_mode = true,
-                max_file_lines = nil,
-            },
-            sync_install = false,
-            highlight = { enable = true },
-            indent = { enable = true },
-        }
-    end
-}
+-- nvim-treesitter `main` branch: it only installs parsers; highlighting and
+-- indent are switched on per filetype below.
+require('nvim-treesitter').install({ 'rust', 'toml', 'python', 'lua', 'markdown', 'cpp', 'c' })
+
+vim.api.nvim_create_autocmd('FileType', {
+    callback = function(args)
+        local lang = vim.treesitter.language.get_lang(args.match)
+        if not lang or not vim.treesitter.language.add(lang) then
+            return
+        end
+        vim.treesitter.start(args.buf, lang)
+        vim.bo[args.buf].indentexpr = "v:lua.require'nvim-treesitter'.indentexpr()"
+    end,
+})

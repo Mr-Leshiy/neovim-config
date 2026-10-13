@@ -1,3 +1,6 @@
+vim.g.mapleader = " "
+vim.g.maplocalleader = "\\"
+
 vim.opt.number = true
 vim.opt.signcolumn = 'number'
 vim.opt.clipboard = "unnamedplus"
@@ -10,7 +13,15 @@ vim.filetype.add({
     extension = { mojo = "mojo" },
 })
 
-require('config.lazy')
-require('config.markdown-preview')
+require('config.pack')
 
-vim.cmd.colorscheme('kanagawa')
+require('plugins.catpuccin')
+require('plugins.kanagawa')
+require('plugins.blink')
+require('plugins.lspconfig')
+require('plugins.treesitter')
+require('plugins.lualine')
+require('plugins.neotree')
+require('plugins.grug_far')
+require('plugins.markdown-preview')
+require('plugins.neogit')

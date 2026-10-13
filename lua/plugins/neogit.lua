@@ -1,18 +1,2 @@
-return {
-  "NeogitOrg/neogit",
-  lazy = true,
-  dependencies = {
-    -- Only one of these is needed.
-    "esmuellert/codediff.nvim",
-
-    -- For a custom log pager
-    "m00qek/baleia.nvim",            -- optional
-
-    -- Only one of these is needed.
-    "nvim-telescope/telescope.nvim", -- optional
-  },
-  cmd = "Neogit",
-  keys = {
-    { "<leader>gg", "<cmd>Neogit<cr>", desc = "Show Neogit UI" }
-  }
-}
+-- Neogit defines its :Neogit command itself and loads its code on first use.
+vim.keymap.set('n', '<leader>gg', '<cmd>Neogit<cr>', { desc = 'Show Neogit UI' })
