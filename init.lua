@@ -13,16 +13,4 @@ vim.filetype.add({
     extension = { mojo = "mojo" },
 })
 
-require('config.pack')
-
-require('plugins.catpuccin')
-require('plugins.kanagawa')
-require('plugins.blink')
-require('plugins.lspconfig')
-require('plugins.treesitter')
-require('plugins.lualine')
-require('plugins.neotree')
-require('plugins.grug_far')
-require('plugins.markdown-preview')
-require('plugins.lean')
-require('plugins.neogit')
+require('config.lazy')
